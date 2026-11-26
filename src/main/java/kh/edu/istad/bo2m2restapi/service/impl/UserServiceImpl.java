@@ -2,10 +2,18 @@ package kh.edu.istad.bo2m2restapi.service.impl;
 
 
 
+
+import kh.edu.istad.bo2m2restapi.dio.UserResponse;
+import kh.edu.istad.bo2m2restapi.mapper.UserMapper;
 import kh.edu.istad.bo2m2restapi.model.User;
 import kh.edu.istad.bo2m2restapi.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.UUID;
@@ -15,26 +23,39 @@ import java.util.UUID;
 public class UserServiceImpl implements UserService{
 
     private final UserRepository userRepository;
+    private final UserMapper userMapper;
+
     @Override
-    public List<User> getAll() {
-        return userRepository.selectAll() ;
+    public Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize) {
+        Pageable pageable= PageRequest.of(pageNumber, pageSize);
+        return userRepository.findAll(pageable)
+                .map(userMapper::mapUserToUserResponse);
     }
 
     @Override
-    public User getById(UUID id) {
-        return userRepository.selectById(id)
-                .orElseThrow();
+    public List<UserResponse> getAll() {
+        return userRepository.findAll()
+                .stream()
+                .map(userMapper::mapUserToUserResponse)
+                .toList();
+    }
+    @Override
+    public UserResponse getById(UUID id) {
+        return userRepository.findById(id)
+                .map(userMapper::mapUserToUserResponse)
+                .orElseThrow(()->new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "User Not Found"
+                ));
     }
 
     @Override
     public User create(User user) {
-        return userRepository.insert(user);
+        return null;
     }
 
     @Override
     public void delete(UUID id) {
-        userRepository.deleteById(id);
 
     }
-
 }
