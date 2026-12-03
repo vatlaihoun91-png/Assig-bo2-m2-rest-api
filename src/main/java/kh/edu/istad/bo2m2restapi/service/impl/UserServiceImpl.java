@@ -1,13 +1,14 @@
-package kh.edu.istad.bo2m2restapi.service.impl;
+package kh.edu.istad.bo2m2restapi.service.Impl;
 
 
-
-
+import kh.edu.istad.bo2m2restapi.dio.UserCreateRequest;
+import kh.edu.istad.bo2m2restapi.repository.UserRepository;
 import kh.edu.istad.bo2m2restapi.dio.UserResponse;
 import kh.edu.istad.bo2m2restapi.mapper.UserMapper;
-import kh.edu.istad.bo2m2restapi.model.User;
-import kh.edu.istad.bo2m2restapi.repository.UserRepository;
+import kh.edu.istad.bo2m2restapi.service.UserService;
+
 import lombok.RequiredArgsConstructor;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -20,42 +21,54 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class UserServiceImpl implements UserService{
-
-    private final UserRepository userRepository;
-    private final UserMapper userMapper;
-
+public class UserServiceImpl implements UserService {
     @Override
-    public Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize) {
-        Pageable pageable= PageRequest.of(pageNumber, pageSize);
-        return userRepository.findAll(pageable)
-                .map(userMapper::mapUserToUserResponse);
-    }
-
-    @Override
-    public List<UserResponse> getAll() {
-        return userRepository.findAll()
-                .stream()
-                .map(userMapper::mapUserToUserResponse)
-                .toList();
-    }
-    @Override
-    public UserResponse getById(UUID id) {
-        return userRepository.findById(id)
-                .map(userMapper::mapUserToUserResponse)
-                .orElseThrow(()->new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "User Not Found"
-                ));
-    }
-
-    @Override
-    public User create(User user) {
+    public UserResponse create(UserCreateRequest request) {
         return null;
     }
 
     @Override
     public void delete(UUID id) {
 
+    }
+
+    private final UserRepository userRepository;
+    private final UserMapper userMapper;
+
+    // Get all users with pagination
+    @Override
+    public Page<UserResponse> getAllWithPaging(
+            int pageNumber,
+            int pageSize) {
+
+        Pageable pageable =
+                PageRequest.of(pageNumber, pageSize);
+
+        return userRepository.findAll(pageable)
+                .map(userMapper::mapUserToResponse);
+    }
+
+    // Get all users
+    @Override
+    public List<UserResponse> getAll() {
+
+        return userRepository.findAll()
+                .stream()
+                .map(userMapper::mapUserToResponse)
+                .toList();
+    }
+
+    // Get user by ID
+    @Override
+    public UserResponse getById(UUID id) {
+
+        return userRepository.findById(id)
+                .map(userMapper::mapUserToResponse)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "User Not Found"
+                        )
+                );
     }
 }

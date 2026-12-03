@@ -2,47 +2,29 @@ package kh.edu.istad.bo2m2restapi.controller;
 
 import kh.edu.istad.bo2m2restapi.dio.UserResponse;
 import kh.edu.istad.bo2m2restapi.model.User;
-import kh.edu.istad.bo2m2restapi.service.impl.UserService;
-import org.springframework.data.domain.Page;
+import kh.edu.istad.bo2m2restapi.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.UUID;
 
-//UI standard
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/api/v1/users")
+@RequiredArgsConstructor
 public class UserController {
-    private final UserService userService;
-    public UserController(UserService userService) {
-        this.userService = userService;
-    }
 
+    private final UserRepository userRepository;
 
-    @GetMapping(params = "!pageNumber")
-    public List<UserResponse> getAll() {
-        return userService.getAll();
-    }
-    @GetMapping(params = "pageNumber")
-    public Page<UserResponse> getAllWithPaging (
-            @RequestParam(required = false,defaultValue = "0") int pageNumber,
-            @RequestParam(required = false,defaultValue = "25") int pageSize
-    )
-    {
-        return userService.getAllWithPaging(pageNumber,pageSize);
-    }
-
-
-    @GetMapping("/{id}")
-    public UserResponse getById(@PathVariable UUID id){
-        return userService.getById(id);
-    }
-    @PostMapping("/create")
+    // Create User
+    @PostMapping
     public User create(@RequestBody User user) {
-        return userService.create(user);
+        user.setIsActive(true);
+        return userRepository.save(user);
     }
-    @DeleteMapping("/delete/{id}")
-    public void delete(@PathVariable UUID id) {
-        userService.delete(id);
+
+    // Get all Users
+    @GetMapping
+    public List<User> findAll() {
+        return userRepository.findAll();
     }
 }

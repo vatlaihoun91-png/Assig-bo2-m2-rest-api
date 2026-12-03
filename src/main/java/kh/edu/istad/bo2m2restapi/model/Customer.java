@@ -1,28 +1,29 @@
 package kh.edu.istad.bo2m2restapi.model;
 
 import jakarta.persistence.*;
-import lombok.Getter;
+import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.AllArgsConstructor;
 
-@Getter
-@Setter
+import java.math.BigDecimal;
+
+@Data
 @NoArgsConstructor
+@AllArgsConstructor
 @Entity
-@Table(name = "bd_customers")
+@Table(name = "customers")
 public class Customer {
+
     @Id
-    @Column(unique = true,length = 12)
-    private String phoneNumber;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
-    private String email;
-    @Column(nullable = false,unique = true, length = 60)
+    @Column(nullable = false, length = 100)
+    private String name;
 
-    private String address;
     @Column(nullable = false)
-    private Boolean isDeleted;
+    private BigDecimal price;
 
-//    @OneToOne(mappedBy = "user")
-//    private User user;
-
+    @Column(nullable = false)
+    private Integer quantity;
 }
