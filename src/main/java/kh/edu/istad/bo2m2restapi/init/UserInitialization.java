@@ -2,8 +2,10 @@ package kh.edu.istad.bo2m2restapi.init;
 
 
 import jakarta.annotation.PostConstruct;
-import kh.edu.istad.b02m2restapi.Repository.UserRepository;
-import kh.edu.istad.b02m2restapi.model.User;
+
+
+import kh.edu.istad.bo2m2restapi.model.User;
+import kh.edu.istad.bo2m2restapi.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;

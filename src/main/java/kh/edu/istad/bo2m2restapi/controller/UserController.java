@@ -1,7 +1,8 @@
 package kh.edu.istad.bo2m2restapi.controller;
 
-import kh.edu.istad.b02m2restapi.model.User;
-import kh.edu.istad.b02m2restapi.Repository.UserRepository;
+
+import kh.edu.istad.bo2m2restapi.model.User;
+import kh.edu.istad.bo2m2restapi.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 

@@ -1,8 +1,7 @@
 package kh.edu.istad.bo2m2restapi.repository;
 
-import kh.edu.istad.b02m2restapi.model.Product;
+import kh.edu.istad.bo2m2restapi.model.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
-
-public interface ProductRepository extends JpaRepository  <Product , Integer>{
+public interface ProductRepository extends JpaRepository  <Product, Integer>{
 
 }
