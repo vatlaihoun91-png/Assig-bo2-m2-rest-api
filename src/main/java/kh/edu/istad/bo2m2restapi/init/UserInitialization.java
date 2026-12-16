@@ -1,43 +1,40 @@
 package kh.edu.istad.bo2m2restapi.init;
 
-
 import jakarta.annotation.PostConstruct;
-
-
 import kh.edu.istad.bo2m2restapi.model.User;
 import kh.edu.istad.bo2m2restapi.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Repository;
+
 @Component
 @Slf4j
 @RequiredArgsConstructor
 public class UserInitialization {
 
     private final UserRepository userRepository;
-
+    private Boolean isActive = true;
 
     @PostConstruct
     void init() {
         log.info("Initialization user data");
         // 1. Create entity object
         User user1 = new User();
-        user1.setName("administrator");
-        user1.setUsername("mary");
-        user1.setPassword("12345");
+        user1.setName("Admin");
+        user1.setUsername("Vat Laihoun");
+        user1.setPassword("28102007");
         user1.setIsActive(true);
 
         User user2 = new User();
-        user2.setName("administrator");
-        user2.setUsername("mary");
-        user2.setPassword("12345");
+        user2.setName("Editor");
+        user2.setUsername("Mary");
+        user2.setPassword("28102007");
         user2.setIsActive(true);
 
         User user3 = new User();
-        user3.setName("administrator");
-        user3.setUsername("mary");
-        user3.setPassword("12345");
+        user3.setName("customer");
+        user3.setUsername("meng try");
+        user3.setPassword("28102007");
         user3.setIsActive(true);
 
         if(userRepository.count() == 0){
@@ -46,7 +43,6 @@ public class UserInitialization {
             userRepository.save(user3);
 
         }
-
 
     }
 }

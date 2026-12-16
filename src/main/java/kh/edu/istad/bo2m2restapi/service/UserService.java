@@ -1,15 +1,21 @@
 package kh.edu.istad.bo2m2restapi.service;
 
-
+import kh.edu.istad.bo2m2restapi.dio.UserCreateRequest;
 import kh.edu.istad.bo2m2restapi.dio.UserResponse;
+import kh.edu.istad.bo2m2restapi.dio.UserUpdateRequest;
 import org.springframework.data.domain.Page;
 
 import java.util.List;
 import java.util.UUID;
 
 public interface UserService {
-
-    Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize);
+    //    get all user with
+    Page<UserResponse>getAllWithPaging(int pageNumber, int pageSize);
+    //    your Logic
     List<UserResponse> getAll();
     UserResponse getById(UUID id);
+    UserResponse create(UserCreateRequest userCreateRequest);
+    UserResponse updateById(UUID id, UserUpdateRequest userUpdateRequest);
+    void delete(UUID id);
+
 }
