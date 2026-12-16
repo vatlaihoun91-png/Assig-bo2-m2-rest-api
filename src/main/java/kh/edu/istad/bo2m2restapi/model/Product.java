@@ -6,34 +6,23 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
-
-@Getter
 @Setter
-@NoArgsConstructor
+@Getter
 @Entity
-@Table(name = "bd_products")
-
+@NoArgsConstructor
+@Table(name = "products")
 public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    @Column(nullable = false,length = 100)
+    @Column(nullable = false ,length = 100)
     private String name;
-
     @Column(columnDefinition = "TEXT")
-    private String description;
-
+    private String description ;
     @Column(nullable = false)
     private BigDecimal price;
-
     @Column(nullable = false)
     private Integer quantity;
-
     @Column(nullable = false)
-    private Boolean isAvailable;
-
-    @ManyToOne
-// each product have one category
-    private Category category;
-
+    private boolean isAvailable;
 }

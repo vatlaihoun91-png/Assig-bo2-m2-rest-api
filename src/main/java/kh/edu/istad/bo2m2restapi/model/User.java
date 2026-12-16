@@ -1,32 +1,29 @@
 package kh.edu.istad.bo2m2restapi.model;
 
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-import java.util.List;
 import java.util.UUID;
 
-@Getter
-@Setter
+@Data
 @NoArgsConstructor
-@ToString
+@AllArgsConstructor
 @Entity
-@Table(name="bd_users")
+@Table(name="m2_users")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-    @Column(length = 50,nullable = false)
+    @Column(nullable = false)
     private String name;
-    @Column(length = 32,nullable = false,unique = true)
+    @Column(nullable = false)
     private String username;
     @Column(nullable = false)
     private String password;
     @Column(nullable = false)
     private Boolean isActive;
-
-    @OneToOne
-    private Customer customer;
 
 
 }
